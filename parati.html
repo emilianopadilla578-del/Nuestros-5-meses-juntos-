@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestros 5 meses juntos ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; background: linear-gradient(135deg, #fdf2f4 0%, #fce4ec 50%, #f8bbd0 100%); font-family: 'Quicksand', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; overflow-x: hidden; position: relative; }
+.bg-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+.heart-particle { position: absolute; bottom: -50px; color: rgba(233, 30, 99, 0.25); font-size: 20px; animation: floatUp linear infinite; }
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+.envelope-wrapper { position: relative; z-index: 10; text-align: center; max-width: 420px; width: 100%; transition: opacity 0.6s ease, transform 0.6s ease; }
+.envelope-wrapper.hidden { opacity: 0; transform: scale(0.9) translateY(-20px); pointer-events: none; position: absolute; }
+.envelope-card { background: #fffaf5; border-radius: 18px; padding: 40px 28px; box-shadow: 0 20px 50px rgba(183, 28, 76, 0.15); border: 2px solid #f48fb1; position: relative; overflow: hidden; }
+.envelope-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: repeating-linear-gradient(45deg, #e91e63, #e91e63 12px, #fff 12px, #fff 24px, #f48fb1 24px, #f48fb1 36px); }
+.tag { display: inline-block; background: #fce4ec; color: #c2185b; font-size: 0.8rem; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-bottom: 18px; }
+.envelope-title { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: #880e4f; margin-bottom: 14px; line-height: 1.2; }
+.envelope-subtitle { color: #6d4c57; font-size: 0.95rem; line-height: 1.6; margin-bottom: 30px; }
+.wax-seal-btn { background: radial-gradient(circle at 30% 30%, #e91e63, #ad1457); color: white; border: 3px solid #f8bbd0; border-radius: 50px; padding: 15px 34px; font-size: 1.05rem; font-weight: 600; cursor: pointer; box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4); transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 10px; }
+.wax-seal-btn:hover { transform: translateY(-3px) scale(1.03); }
+.letter-container { position: relative; z-index: 10; max-width: 650px; width: 100%; background-color: #fffdf9; background-image: linear-gradient(#f3e5e8 1px, transparent 1px), linear-gradient(90deg, #f3e5e8 1px, transparent 1px); background-size: 24px 24px; border-radius: 20px; padding: 40px 30px; box-shadow: 0 25px 60px rgba(136, 14, 79, 0.18); border: 1px solid #f8bbd0; opacity: 0; transform: translateY(30px) scale(0.95); pointer-events: none; transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); display: none; }
+.letter-container.open { display: block; opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.letter-header { text-align: center; margin-bottom: 25px; border-bottom: 2px dashed #f48fb1; padding-bottom: 20px; }
+.letter-date { font-size: 0.85rem; color: #ad1457; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-bottom: 8px; }
+.letter-heading { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #880e4f; line-height: 1.2; }
+.photo-frame { background: #ffffff; padding: 12px 12px 28px 12px; border-radius: 6px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); max-width: 320px; margin: 0 auto 28px auto; transform: rotate(-1.5deg); }
+.photo-frame img { width: 100%; height: auto; border-radius: 4px; display: block; }
+.photo-caption { font-family: 'Dancing Script', cursive; text-align: center; font-size: 1.35rem; color: #5d4037; margin-top: 10px; }
+.letter-body { font-family: 'Lora', serif; color: #3e2723; font-size: 1.05rem; line-height: 1.85; }
+.letter-body p { margin-bottom: 18px; }
+.salutation { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #c2185b; margin-bottom: 15px !important; }
+.signature { margin-top: 30px; text-align: right; font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #880e4f; }
+.close-btn-wrapper { text-align: center; margin-top: 35px; }
+.close-btn { background: transparent; color: #ad1457; border: 1.5px solid #f48fb1; padding: 10px 24px; border-radius: 25px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+@media (max-width: 480px) { .letter-container { padding: 28px 20px; } .letter-heading { font-size: 2rem; } .envelope-title { font-size: 1.9rem; } }
+</style>
+</head>
+<body>
+<div class="bg-hearts" id="bgHearts"></div>
+
+<div class="envelope-wrapper" id="envelope">
+<div class="envelope-card">
+<span class="tag">Carta sellada · 5 Meses</span>
+<h1 class="envelope-title">Una carta escrita para ti, preciosa</h1>
+<p class="envelope-subtitle">La escribí despacio, como se escriben las cosas que nacen del corazón, porque cada palabra lleva un poquito de todo lo que siento por ti.</p>
+<button class="wax-seal-btn" onclick="openLetter()"><span>♥</span> Abrir mi carta</button>
+</div>
+</div>
+
+<div class="letter-container" id="letter">
+<div class="letter-header">
+<div class="letter-date">Nuestros 5 meses juntos</div>
+<h2 class="letter-heading">Para la persona que ilumina mis días ❤</h2>
+</div>
+
+<div class="photo-frame">
+<img src="https://i.ibb.co/WvPQyK9Y/6f8a7d41-3ad4-47a8-8738-1bdc2394b372.jpg" alt="Nuestro recuerdo bonito">
+<div class="photo-caption">Nuestro recuerdo bonito ✨</div>
+</div>
+
+<div class="letter-body">
+<p class="salutation">Mi niña bonita 💗</p>
+<p>Felices 5 meses, mi amor. No sabes lo feliz que me hace poder celebrar otro mes a tu lado y saber que poco a poco hemos ido construyendo algo tan bonito juntos. Parece increíble cómo ha pasado el tiempo, pero si hay algo que tengo claro es que cada momento contigo ha valido muchísimo la pena.</p>
+<p>Quiero agradecerte por todo lo que haces por mí, por tu cariño, por tus detalles, por cada sonrisa y por hacerme sentir tan afortunado de tener a una niña tan maravillosa en mi vida. Me encanta compartir mis días contigo, conocerte cada vez más y seguir descubriendo todas esas cositas que te hacen ser tú.</p>
+<p>Espero de corazón que estos cinco meses sean solamente el comienzo de muchísimos más, que sigamos compartiendo momentos bonitos, cumpliendo sueños y estando el uno para el otro. Quiero seguir haciéndote feliz y recordándote lo especial que eres para mí.</p>
+<p>Te amo muchísimo, mi Rosa bonita. Gracias por estos cinco meses tan bonitos y por permitirme ser tu novio. No sabes lo feliz que me hace poder decir que eres tú con quien estoy compartiendo todo esto. ❤</p>
+<div class="signature">Con todo mi amor,<br>Tu persona favorita</div>
+</div>
+
+<div class="close-btn-wrapper">
+<button class="close-btn" onclick="closeLetter()">Volver a sellarla</button>
+</div>
+</div>
+
+<script>
+function openLetter() {
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+envelope.classList.add('hidden');
+setTimeout(() => { envelope.style.display = 'none'; letter.style.display = 'block'; setTimeout(() => { letter.classList.add('open'); }, 20); }, 400);
+}
+function closeLetter() {
+const envelope = document.getElementById('envelope');
+const letter = document.getElementById('letter');
+letter.classList.remove('open');
+setTimeout(() => { letter.style.display = 'none'; envelope.style.display = 'block'; setTimeout(() => { envelope.classList.remove('hidden'); }, 20); }, 500);
+}
+const heartsContainer = document.getElementById('bgHearts');
+const symbols = ['♥', '❤', '✦', '💗'];
+for (let i = 0; i < 18; i++) {
+const heart = document.createElement('div');
+heart.className = 'heart-particle';
+heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+heart.style.left = Math.random() * 100 + 'vw';
+heart.style.animationDuration = (Math.random() * 8 + 7) + 's';
+heart.style.animationDelay = (Math.random() * 5) + 's';
+heart.style.fontSize = (Math.random() * 14 + 14) + 'px';
+heartsContainer.appendChild(heart);
+}
+</script>
+</body>
+</html>
